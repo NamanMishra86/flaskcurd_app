@@ -14,10 +14,9 @@
 </head>
 
 <body>
-
-    <nav class="navbar navbar-expand-lg navbar-light bg-light">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="/">EmpApp</a>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-lg">
+    <div class="container-fluid">
+              <a class="navbar-brand fw-bold text-warning" href="/">⚡ EmpApp</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
                 aria-label="Toggle navigation">
@@ -26,16 +25,20 @@
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                       <li class="nav-item">
+                    <a class="nav-link active fw-bold" aria-current="page" href="#">
+                        🏠 Home
+                    </a>
+                </li>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Link</a>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            Dropdown
-                        </a>
+                     <li class="nav-item">
+                    <a class="nav-link" href="#">🔗 Link</a>
+                </li>
+                      <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        📂 Menu
+                    </a>
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                             <li><a class="dropdown-item" href="#">Action</a></li>
                             <li><a class="dropdown-item" href="#">Another action</a></li>
@@ -45,13 +48,14 @@
                             <li><a class="dropdown-item" href="#">Something else here</a></li>
                         </ul>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a>
-                    </li>
+                      <li class="nav-item">
+                    <a class="nav-link disabled">🚫 Disabled</a>
+                </li>
                 </ul>
-                <form class="d-flex">
-                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-                    <button class="btn btn-outline-success" type="submit">Search</button>
+               <form class="d-flex">
+                <input class="form-control me-2 border-0 shadow-sm" type="search" placeholder="🔍 Search"
+                    aria-label="Search">
+                <button class="btn btn-warning fw-bold" type="submit">Search</button>
 
                 </form>
             </div>
@@ -60,26 +64,55 @@
     <!---</navbar end-->
     <!--<foarm start-->
 
-    <div class="container">
-        <h1>Add new Employee</h1>
-        <form action="/Update/{{employee.sno}}" method="POST">
+    <div class="container mt-5">
+        <h1 class="text-center text-primary fw-bold mb-4">Add new Employee</h1>
+        <form action="/" method="POST">
 
-            <div class="mb-3">
-                <label for="name" class="form-label">Enter Name</label>
-                <input type="text" class="form-control" id=" name" name="name" value="{{employee.name}}" placeholder="Enter name">
+            <div class="card shadow-lg border-0 rounded-3">
+                <label for="name" class="form-label fw-bold text-secondary">Employee Name</label>
+                <input type="text" class="form-control border-primary" id="name" name="name" placeholder="Enter name">
             </div>
-            <div class="mb-3">
-                <label for="email" class="form-label">Enter Email</label>
-                <input type="email" class="form-control" id="email" name="email" vlaue="{{employee.email}}" placeholder="Enter Email">
+            <div class="card shadow-lg border-0 rounded-3">
+                <label for="email" class="form-label fw-bold text-secondary">Employee Email</label>
+                <input type="text" class="form-control border-primary" id="email" name="email" placeholder="Enter email">
             </div>
-            <button type="submit" class="btn btn-primary">submit</button>
+            <button type="submit" class="btn btn-success w-100 fw-bold">✅ Submit</button>
         </form>
-        <h1> Employee List</h1>
+        <h2 class="text-center text-dark fw-bold mb-4">📋 Employee List</h2>
     </div>
 
     <!--start table-->
-  
-    
+    <div class="container mt-5">
+        <div class="card shadow-lg border-0 rounded-3"></div>
+        <div class="card-body p-0"></div>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">S.no</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in allemployee %}
+                <tr>
+                    <th scope="row" class="text-center">{{loop.index}}</th>
+                    <td class="fw-bold text-secondary">{{i.name}}</td>
+                    <td class="text-muted">{{i.email}}</td>
+                    <td class="text-center">
+                        <a href="/Update/{{i.sno}}" class="btn btn-warning btn-sm me-2">
+                            ✏ Update
+                        </a>
+                        <a href="/delete/{{i.sno}}" class="btn btn-danger btn-sm">
+                            🗑 Delete
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 
 
 </body>

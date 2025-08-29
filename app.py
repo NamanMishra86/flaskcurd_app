@@ -24,7 +24,7 @@ def hello_world():
         print("Done")
         print(request.form["name"])
         name = request.form["name"]
-        email = request.form["email"]
+        email = request.form['email']
         employee = Employee(name=name, email=email)
         db.session.add(employee)
         db.session.commit()
